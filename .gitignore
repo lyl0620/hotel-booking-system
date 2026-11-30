@@ -1,0 +1,54 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---------- Django ----------
+*.log
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/mediafiles/
+local_settings.py
+
+# ---------- 环境变量 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 编辑器与 IDE ----------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- 本项目运行产物 ----------
+outputs/
+video/
+scripts/bin/
+*.mp4
+*.srt
+
+# ---------- 本机工作记录与个人辅助工具（不公开） ----------
+.workbuddy/
+scripts/cut_video.py
+scripts/build_video.py
+scripts/gen_slides.py
+scripts/record_demo.py
+scripts/pack_desktop.py
+scripts/gen_bats.py
+
+# ---------- 交付物（报告成品与安装包不入库） ----------
+docs/毕业综合实践报告.docx
+docs/提词器.html
+docs/演示视频录制脚本.md
+*.zip

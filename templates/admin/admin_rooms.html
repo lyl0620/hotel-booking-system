@@ -1,0 +1,130 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}房型与客房管理{% endblock %}
+{% block body_attrs %}data-page="admin-rooms"{% endblock %}
+{% block nav_rooms %}active{% endblock %}
+{% block content %}
+<h4 class="section-title"><i class="bi bi-building"></i> 房型与客房管理</h4>
+
+<!-- Tab 切换 -->
+<ul class="nav nav-tabs mb-3" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabTypes" type="button"><i class="bi bi-house-door"></i> 房型管理</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRooms" type="button"><i class="bi bi-door-open"></i> 客房管理</button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  <!-- ============ 房型管理 ============ -->
+  <div class="tab-pane fade show active" id="tabTypes">
+    <div class="card hotel-card">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold text-dark">房型列表</span>
+        <button class="btn btn-sm btn-gold" onclick="newRoomType()"><i class="bi bi-plus-lg"></i> 新增房型</button>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>房型名称</th><th>封面</th><th>描述</th><th>价格/晚</th><th>床型</th><th>面积</th><th>最大人数</th><th>客房数</th><th>操作</th></tr></thead>
+            <tbody id="roomTypeTbody"><tr><td colspan="8" class="text-center text-muted py-4">加载中...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 客房管理 ============ -->
+  <div class="tab-pane fade" id="tabRooms">
+    <div class="card hotel-card">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold text-dark">客房列表</span>
+        <button class="btn btn-sm btn-gold" onclick="newRoom()"><i class="bi bi-plus-lg"></i> 新增客房</button>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>房号</th><th>房型</th><th>价格/晚</th><th>楼层</th><th>状态</th><th>备注</th><th>操作</th></tr></thead>
+            <tbody id="roomTbody"><tr><td colspan="7" class="text-center text-muted py-4">加载中...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 房型表单弹窗 -->
+<div class="modal fade" id="roomTypeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="roomTypeModalTitle">新增房型</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form class="row g-3" onsubmit="saveRoomType();return false;">
+          <input type="hidden" id="rtId">
+          <div class="col-12"><label class="form-label">房型名称</label><input class="form-control" id="rtName" required></div>
+          <div class="col-6"><label class="form-label">价格（元/晚）</label><input type="number" class="form-control" id="rtPrice" min="0" step="0.01" required></div>
+          <div class="col-6"><label class="form-label">床型</label><input class="form-control" id="rtBedType" placeholder="如：大床房 1.8m"></div>
+          <div class="col-6"><label class="form-label">面积（㎡）</label><input class="form-control" id="rtArea"></div>
+          <div class="col-6"><label class="form-label">最大入住人数</label><input type="number" class="form-control" id="rtMaxPeople" value="2" min="1" required></div>
+          <div class="col-12"><label class="form-label">描述</label><textarea class="form-control" id="rtDescription" rows="2"></textarea></div>
+          <div class="col-12 text-end">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+            <button type="submit" class="btn btn-gold">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 客房表单弹窗 -->
+<div class="modal fade" id="roomModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="roomModalTitle">新增客房</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form class="row g-3" onsubmit="saveRoom();return false;">
+          <input type="hidden" id="roomId">
+          <div class="col-6"><label class="form-label">房号</label><input class="form-control" id="roomNo" required></div>
+          <div class="col-6"><label class="form-label">所属房型</label><select class="form-select" id="roomRoomType" required></select></div>
+          <div class="col-6"><label class="form-label">楼层</label><input type="number" class="form-control" id="roomFloor" value="1" min="1"></div>
+          <div class="col-6"><label class="form-label">状态</label>
+            <select class="form-select" id="roomStatus">
+              <option value="available">空闲</option>
+              <option value="maintenance">维修</option>
+              <option value="disabled">停用</option>
+            </select>
+          </div>
+          <div class="col-12"><label class="form-label">备注</label><textarea class="form-control" id="roomRemark" rows="2"></textarea></div>
+          <div class="col-12 text-end">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+            <button type="submit" class="btn btn-gold">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 图片管理弹窗 -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="imageModalTitle">客房图片管理</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="text-primary-dark fw-semibold mb-2" id="imgRoomLabel">—</p>
+        <input type="hidden" id="imgRoomId">
+        <form class="d-flex flex-wrap gap-2 align-items-center mb-3" onsubmit="uploadRoomImage();return false;">
+          <input type="file" class="form-control" id="imgFile" accept="image/*" style="max-width:260px;" required>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" id="imgIsPrimary">
+            <label class="form-check-label" for="imgIsPrimary">设为主图</label>
+          </div>
+          <button type="submit" class="btn btn-gold"><i class="bi bi-upload"></i> 上传图片</button>
+        </form>
+        <div id="imageList"><div class="text-muted text-center py-3">加载中...</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}统计仪表盘{% endblock %}
+{% block body_attrs %}data-page="dashboard"{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block content %}
+<h4 class="section-title"><i class="bi bi-speedometer2"></i> 经营统计仪表盘</h4>
+
+<!-- 统计卡片 -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <div><div class="stat-num" id="statRevenue">—</div><div class="stat-label">总营业额（元）</div></div>
+        <i class="bi bi-cash-coin stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <div><div class="stat-num" id="statOrders">—</div><div class="stat-label">订单总数</div></div>
+        <i class="bi bi-receipt stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <div><div class="stat-num" id="statOccupancy">—</div><div class="stat-label">入住率（%）</div></div>
+        <i class="bi bi-graph-up-arrow stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card gold-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <div><div class="stat-num" id="statRooms">—</div><div class="stat-label">当前入住 / 客房总数</div></div>
+        <i class="bi bi-building stat-icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- 订单状态分布 -->
+  <div class="col-lg-6">
+    <div class="card hotel-card h-100">
+      <div class="card-header bg-white fw-bold text-dark">订单状态分布</div>
+      <div class="card-body">
+        <canvas id="statusChart" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+  <!-- 房型统计 -->
+  <div class="col-lg-6">
+    <div class="card hotel-card h-100">
+      <div class="card-header bg-white fw-bold text-dark">房型订单与营收</div>
+      <div class="card-body">
+        <canvas id="roomTypeChart" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 最近订单 -->
+<div class="card hotel-card mt-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <span class="fw-bold text-dark">最近订单</span>
+    <a href="/admin/bookings/" class="btn btn-sm btn-outline-primary">查看全部</a>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>订单号</th><th>用户</th><th>客房</th><th>金额</th><th>状态</th></tr></thead>
+        <tbody id="recentOrdersTbody"><tr><td colspan="5" class="text-center text-muted py-4">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}

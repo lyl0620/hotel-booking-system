@@ -1,0 +1,37 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}操作日志{% endblock %}
+{% block body_attrs %}data-page="admin-logs"{% endblock %}
+{% block nav_logs %}active{% endblock %}
+{% block content %}
+<h4 class="section-title"><i class="bi bi-journal-text"></i> 操作日志</h4>
+
+<div class="card hotel-card">
+  <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span class="fw-bold text-dark">日志列表</span>
+    <div class="d-flex gap-2">
+      <select class="form-select form-select-sm w-auto" id="logActionFilter" onchange="loadLogs()">
+        <option value="">全部动作</option>
+        <option value="LOGIN">登录</option>
+        <option value="LOGOUT">退出</option>
+        <option value="CREATE">新增</option>
+        <option value="UPDATE">修改</option>
+        <option value="DELETE">删除</option>
+        <option value="BOOKING">预订</option>
+        <option value="PAYMENT">支付</option>
+        <option value="REFUND">退款</option>
+        <option value="CHECKIN">入住</option>
+        <option value="CHECKOUT">退房</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary" onclick="loadLogs()"><i class="bi bi-arrow-clockwise"></i> 刷新</button>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>ID</th><th>操作人</th><th>动作</th><th>目标</th><th>详情</th><th>时间</th></tr></thead>
+        <tbody id="logTbody"><tr><td colspan="6" class="text-center text-muted py-4">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

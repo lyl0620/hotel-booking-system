@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}碧海云端酒店 - 首页{% endblock %}
+{% block body_attrs %}data-page="index"{% endblock %}
+{% block content %}
+<!-- 横幅 -->
+<section class="hero-banner">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="hero-badge mb-3"><i class="bi bi-star-fill"></i> 临海五星 · 云端管家服务</span>
+        <h1 class="hero-title">碧海云端 · 尊享入住体验</h1>
+        <p class="hero-sub mt-3">临海而居，云端待客。酒店地处城市 CBD 核心区，配备智能化客房与一站式管家服务。在线预订、模拟支付、订单管理，全程无需到店排队。</p>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <a href="/rooms/" class="btn btn-gold btn-lg px-4"><i class="bi bi-calendar-check"></i> 立即预订</a>
+          <a href="#facilities" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-images"></i> 酒店环境</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- 快捷预订条 -->
+  <div class="card hotel-card mb-4">
+    <div class="card-body p-4">
+      <form id="quickSearchForm" class="row g-3 align-items-end">
+        <div class="col-6 col-md-3">
+          <label class="form-label small">入住日期</label>
+          <input type="date" class="form-control" id="qCheckIn">
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">离店日期</label>
+          <input type="date" class="form-control" id="qCheckOut">
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">入住人数</label>
+          <select class="form-select" id="qGuests">
+            <option value="1">1 人</option>
+            <option value="2" selected>2 人</option>
+            <option value="3">3 人</option>
+            <option value="4">4 人</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3 d-grid">
+          <button type="submit" class="btn btn-navy"><i class="bi bi-search"></i> 查询空闲客房</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 房型展示 -->
+  <h4 class="section-title"><i class="bi bi-house-door"></i> 精选房型</h4>
+  <div class="row g-4" id="roomTypeList">
+    <div class="col-12 text-center text-muted py-5">房型加载中...</div>
+  </div>
+
+  <!-- 热门客房 -->
+  <h4 class="section-title"><i class="bi bi-star-fill"></i> 热门客房</h4>
+  <div class="row g-4" id="hotRoomList">
+    <div class="col-12 text-center text-muted py-5">客房加载中...</div>
+  </div>
+
+  <!-- 酒店环境 -->
+  <h4 class="section-title" id="facilities"><i class="bi bi-images"></i> 酒店环境</h4>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="facility-card">
+        <img src="{% static 'img/lobby.jpg' %}" alt="酒店大堂">
+        <div class="facility-caption">
+          <strong>云端大堂</strong>
+          <span>大理石地面 · 24 小时前台与管家服务</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="facility-card">
+        <img src="{% static 'img/pool.jpg' %}" alt="海景泳池">
+        <div class="facility-caption">
+          <strong>海景无边泳池</strong>
+          <span>顶层露台 · 日落时分的最佳观景位</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="facility-card">
+        <img src="{% static 'img/restaurant.jpg' %}" alt="全日制餐厅">
+        <div class="facility-caption">
+          <strong>全日制餐厅</strong>
+          <span>自助早餐 · 临窗海景餐位</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% load static %}{% static 'js/user.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('quickSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const checkIn = document.getElementById('qCheckIn').value;
+      const checkOut = document.getElementById('qCheckOut').value;
+      location.href = '/rooms/?check_in=' + checkIn + '&check_out=' + checkOut + '&guests=' + document.getElementById('qGuests').value;
+    });
+  });
+</script>
+{% endblock %}

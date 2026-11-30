@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}确认预订 - 碧海云端酒店{% endblock %}
+{% block body_attrs %}data-page="booking"{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-7">
+      <h4 class="section-title"><i class="bi bi-calendar-plus"></i> 填写预订信息</h4>
+      <div class="card hotel-card">
+        <div class="card-body p-4">
+          <input type="hidden" id="bookingRoomId">
+          <form class="row g-3" onsubmit="submitBooking();return false;">
+            <div class="col-md-6">
+              <label class="form-label">入住日期</label>
+              <input type="date" class="form-control" id="bookingCheckIn" onchange="recalcBooking()" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">离店日期</label>
+              <input type="date" class="form-control" id="bookingCheckOut" onchange="recalcBooking()" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">入住人数</label>
+              <select class="form-select" id="bookingGuests">
+                <option value="1">1 人</option>
+                <option value="2" selected>2 人</option>
+                <option value="3">3 人</option>
+                <option value="4">4 人</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">联系电话</label>
+              <input type="tel" class="form-control" id="bookingPhone" placeholder="入住联系手机号">
+            </div>
+            <div class="col-12">
+              <label class="form-label">备注</label>
+              <textarea class="form-control" id="bookingRemark" rows="2" placeholder="如：高层、安静房间等需求"></textarea>
+            </div>
+            <div class="col-12 d-flex justify-content-between align-items-center pt-2">
+              <div>
+                <span class="text-muted">入住晚数：</span><span class="fw-bold text-primary" id="bookingNights">—</span>
+                <span class="text-muted ms-3">合计：</span><span class="price-tag" id="bookingTotal">¥0.00</span>
+              </div>
+              <button type="submit" class="btn btn-gold btn-lg" id="btnSubmitBooking"><i class="bi bi-check-circle"></i> 提交订单</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <h4 class="section-title"><i class="bi bi-door-open"></i> 所选客房</h4>
+      <div class="card hotel-card">
+        <div class="card-body p-4" id="bookingRoomInfo">
+          <div class="text-muted py-4 text-center">请选择客房后进入本页，或返回 <a href="/rooms/">客房列表</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% load static %}{% static 'js/user.js' %}"></script>
+{% endblock %}

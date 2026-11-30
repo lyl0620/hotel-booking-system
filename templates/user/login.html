@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}登录 - 碧海云端酒店{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="card shadow-lg border-0">
+      <div class="card-body p-4 p-md-5">
+        <h4 class="auth-title"><i class="bi bi-box-arrow-in-right text-warning"></i> 用户登录</h4>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input type="text" class="form-control" name="username" placeholder="请输入用户名" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-control" name="password" placeholder="请输入密码" required>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-gold btn-lg" id="loginBtn"><i class="bi bi-unlock"></i> 登 录</button>
+          </div>
+          <div class="text-center mt-3">
+            <span class="text-muted">还没有账号？</span>
+            <a href="/register/" class="text-decoration-none fw-semibold">立即注册</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% load static %}{% static 'js/user.js' %}"></script>
+<script>
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> 登录中...';
+    try {
+      const f = formToJson(e.target);
+      await apiLogin(f.username, f.password, false);
+      showToast('登录成功，欢迎回来！');
+      setTimeout(() => location.href = '/', 500);
+    } catch (err) {
+      showToast(err.message, false);
+      btn.disabled = false; btn.innerHTML = '<i class="bi bi-unlock"></i> 登 录';
+    }
+  });
+</script>
+{% endblock %}
